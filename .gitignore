@@ -1,0 +1,16 @@
+# Build outputs
+out/
+.work/
+artifacts/
+__pycache__/
+
+# Local ROM / firmware images (never commit vendor blobs)
+*.img
+!prebuilt/dtb.img
+!prebuilt/dtbo.img
+
+# Editor / OS noise
+*~
+*.orig
+*.rej
+.DS_Store

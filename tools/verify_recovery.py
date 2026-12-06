@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a freshly built a22x recovery.img against this device tree.
+"""Verify a freshly built a146p recovery.img against this device tree.
 
 Checks the boot header, the prebuilt kernel/DTB/DTBO, ramdisk compression,
 every file under recovery/root/, every module under prebuilt/modules/, the
@@ -31,10 +31,11 @@ STOCK_ADDRESSES = {
     "tags_addr": 0x47C80000,
 }
 STOCK_MD5 = {
-    rel: hashlib.md5(open(os.path.join(TREE, rel), "rb").read()).hexdigest()
-    for rel in ("prebuilt/kernel", "prebuilt/dtb.img", "prebuilt/dtbo.img")
+    "prebuilt/kernel": "40d6b66f8aaeae274197748032b2a141",
+    "prebuilt/dtb.img": "c242c18278a5de98c972069e902935e6",
+    "prebuilt/dtbo.img": "58b05a34865d2db035da366d00010147",
 }
-STOCK_OS_VERSION = 0x1A000184  # 13.0.0 / 2024-04
+STOCK_OS_VERSION = 0x1E0001A9  # 15.0.0 / 2026-09
 FSTAB_POINTS = (
     "/system", "/vendor", "/product", "/system_ext", "/system_dlkm",
     "/vendor_dlkm", "/odm_dlkm", "/data", "/cache", "/metadata", "/efs",
@@ -108,7 +109,7 @@ def main():
     info = parse_boot(image)
     check("header version 2", info["header_version"] == 2,
           str(info["header_version"]))
-    check("page size 2048", info["page_size"] == 2048, str(info["page_size"]))
+    check("page size 4096", info["page_size"] == 4096, str(info["page_size"]))
     check("cmdline byte-for-byte stock", info["cmdline"] == STOCK_CMDLINE,
           repr(info["cmdline"]))
     check("no selinux=permissive in cmdline",
@@ -117,7 +118,7 @@ def main():
     for key, expected in STOCK_ADDRESSES.items():
         check("%s = 0x%x" % (key, expected), info[key] == expected,
               "0x%x" % info[key])
-    check("os_version = 13.0.0 / 2024-04",
+    check("os_version = 15.0.0 / 2026-09",
           info["os_version"] == STOCK_OS_VERSION,
           "%s (raw 0x%08x)" % (decode_os_version(info["os_version"]),
                                info["os_version"]))
@@ -165,8 +166,6 @@ def main():
         # of their source mode; that is intentional and more restrictive.
         if rel.endswith(".rc"):
             want_mode = 0o750
-        elif rel.startswith("system/bin/"):
-            want_mode = 0o755
         check("overlay %s present" % rel, got == want,
               "bytes match" if got == want else "content differs")
         check("overlay %s mode %04o" % (rel, want_mode),
@@ -206,7 +205,7 @@ def main():
 
     # 3. Fstab: identify the actual file and check every mount point.
     fstab_names = [n for n in entries if os.path.basename(n) in
-                   ("fstab", "recovery.fstab", "fstab.a22x")]
+                   ("fstab", "recovery.fstab", "fstab.a146p")]
     check("fstab file found", bool(fstab_names), ", ".join(fstab_names))
     if fstab_names:
         fstab = entries[fstab_names[0]][1].decode("utf-8", "replace")
@@ -276,7 +275,7 @@ def main():
     usb_role = entries.get("system/bin/usb_role.sh", (0, b""))[1]
     check("usb_role script supports host/device/auto",
           all(word in usb_role for word in (b"host", b"device", b"auto")))
-    check("usb_role drives the a22x extcon vbus_switch",
+    check("usb_role drives the a146p extcon vbus_switch",
           b"/sys/devices/platform/extcon_usb/vbus_switch" in usb_role)
     usb_role_watch = entries.get("system/bin/usb_role_watch.sh", (0, b""))[1]
     check("usb_role_watch mirrors the Type-C vbus into cmode",

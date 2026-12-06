@@ -1,9 +1,9 @@
 #
 # Device tree for Samsung Galaxy A22 5G (SM-A226B / a22x)
-# MediaTek MT6833 (Dimensity 700) - Android 13 (Kernel 6.6 Port)
+# MediaTek MT6833 (Dimensity 700) - Android 15 (One UI 7)
 #
 # Every blob in prebuilt/ was extracted from the phone's own stock
-# recovery.img: A226BXXULEZJ3 / AP3A.240905.015.A2 / 2026-09-05.
+# recovery.img: A146PXXULEZJ3 / AP3A.240905.015.A2 / 2026-09-05.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -104,8 +104,8 @@ BOARD_INCLUDE_RECOVERY_DTBO := true
 # ----------------------------------------------------------------------------
 # Partitions
 # ----------------------------------------------------------------------------
-BOARD_FLASH_BLOCK_SIZE := 131072
-BOARD_BOOTIMAGE_PARTITION_SIZE := 41943040
+BOARD_FLASH_BLOCK_SIZE := 262144 # 4096 * 64
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 41943040
 
 BOARD_HAS_LARGE_FILESYSTEM := true
@@ -118,7 +118,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 # NOTE: the exact super size must be confirmed with `lsblk -b` or
 # `fastboot getvar all` on the device; 9126805504 is the value used by the
 # sibling A14 tree and is only a safe placeholder for building this image.
-BOARD_SUPER_PARTITION_SIZE := 11744051200
+BOARD_SUPER_PARTITION_SIZE := 9126805504
 BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
 # NOTE: twrp-12.1's build/make/core/config.mk validates this list against
 # "system vendor product system_ext odm vendor_dlkm odm_dlkm". Stock has a
@@ -133,7 +133,7 @@ BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     odm \
     vendor_dlkm \
     odm_dlkm
-BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 11739856896
+BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 9122611200
 
 # ----------------------------------------------------------------------------
 # Recovery
@@ -165,19 +165,16 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 # Match the stock build identity. These values are baked into the boot image
 # header and default system properties; TW_OVERRIDE_SYSTEM_PROPS below refreshes
 # the relevant properties from the installed system at runtime.
-PLATFORM_SECURITY_PATCH := 2024-04-01
-VENDOR_SECURITY_PATCH := 2024-04-01
-PLATFORM_VERSION := 13
+PLATFORM_SECURITY_PATCH := 2026-09-05
+VENDOR_SECURITY_PATCH := 2026-09-05
+PLATFORM_VERSION := 15
 
 # ----------------------------------------------------------------------------
 # TWRP
 # ----------------------------------------------------------------------------
 TW_THEME := portrait_hdpi
 # Move the status-bar clock into the left gap next to the waterdrop notch.
-TW_STATUS_ICONS_ALIGN := center
-TW_CUSTOM_CPU_POS := 300
-TW_CUSTOM_CLOCK_POS := 70
-TW_CUSTOM_BATTERY_POS := 790
+TW_CUSTOM_CLOCK_POS := 280
 # Extra locale data is several MiB and the recovery partition is only 40 MiB.
 TW_EXTRA_LANGUAGES := false
 TW_DEVICE_VERSION := a22x-k66
@@ -188,9 +185,8 @@ TW_USE_TOOLBOX := true
 
 # Display / backlight (mediatek,lcd-backlight, max 0xff)
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
-TW_MAX_BRIGHTNESS := 2048
-TW_DEFAULT_BRIGHTNESS := 1400
-TW_FRAMERATE := 90
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 160
 
 # Samsung specifics
 TW_NO_REBOOT_BOOTLOADER := true
@@ -201,7 +197,7 @@ TW_INCLUDE_FASTBOOTD := true
 TW_INCLUDE_LIBRESETPROP := true
 TW_INCLUDE_RESETPROP := true
 # Optional filesystem/tools packages are disabled to stay within the stock
-# 40 MiB recovery partition. They can be enabled later if a verified A226B
+# 40 MiB recovery partition. They can be enabled later if a verified A146P
 # need appears and the image still fits.
 TW_INCLUDE_NTFS_3G := false
 TW_INCLUDE_REPACKTOOLS := false
@@ -230,7 +226,7 @@ TW_OVERRIDE_SYSTEM_PROPS := \
 # ----------------------------------------------------------------------------
 # Crypto (FBE + metadata encryption)
 # ----------------------------------------------------------------------------
-# Decryption is deferred until A226B-specific KeyMint/gatekeeper blobs are
+# Decryption is deferred until A146P-specific KeyMint/gatekeeper blobs are
 # available. TWRP's Android.mk adds keystore2, vold helpers and binder services
 # whenever TW_INCLUDE_CRYPTO is merely non-empty, so `false` would NOT disable
 # them. Leaving the variable empty removes that whole stack and saves several

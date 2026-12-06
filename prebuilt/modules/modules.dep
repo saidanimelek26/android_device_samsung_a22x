@@ -1,0 +1,190 @@
+usb_notify_layer.ko:
+clk-mt6833-mmsys.ko: clk-common.ko aee_aed.ko
+mt6577_auxadc.ko:
+sec.ko:
+phy-mtk-tphy.ko:
+mtk-pmic-keys.ko:
+cache-parity.ko: mrdump.ko sec_debug.ko aee_aed.ko
+mtk-pmic-wrap.ko: aee_aed.ko
+mtk-smi.ko: aee_aed.ko
+device-apc-common.ko: aee_aed.ko
+aee_hangdet.ko: mrdump.ko sec_debug.ko
+i2c-mt65xx.ko: pinctrl-mtk-common-v2_debug.ko pinctrl-mtk-v2.ko
+musb_main.ko: musb_hdrc.ko phy-generic.ko aee_aed.ko
+wt_secboot_fuse.ko:
+rpmb-mtk.ko: ufs-mediatek-mod.ko rpmb.ko ufs-mediatek-dbg.ko tzdev.ko blocktag.ko irq-dbg.ko sec_ext.ko mrdump.ko sec_debug.ko aee_aed.ko
+leds-mtk.ko:
+panel-wt-truly-ft8722-cphy-vdo-90hz.ko: tp_notifier.ko lcm_cust_common.ko mtk_panel_ext.ko
+mmqos-common.ko: mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+reset-ti-syscon.ko:
+clk-mt6833.ko: clk-common.ko aee_aed.ko
+spmi-mtk-pmif.ko: mrdump.ko sec_debug.ko aee_aed.ko
+dev_ril_bridge.ko:
+pinctrl-mt6833.ko: pinctrl-mtk-v2.ko
+pinctrl-mtk-v2.ko:
+focaltech_tp.ko: hardware_info.ko sec_cmd.ko sec_ext.ko mtk_disp_notify.ko tp_notifier.ko mtk_panel_ext.ko sec_debug.ko
+mtk_chg_type_det.ko: mtk_charger_framework.ko adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko tcpc_class.ko pd_dbg_info.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko sec_debug.ko aee_aed.ko
+mtk_iommu.ko: iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mtk_iommu_util.ko iommu_secure.ko mrdump.ko sec_debug.ko aee_aed.ko
+mtk-socinfo.ko:
+mtk_pep20.ko: mtk_charger_framework.ko adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko sec_debug.ko aee_aed.ko
+monitor_hang.ko: mrdump.ko sec_debug.ko
+tzdev.ko:
+mtk-afe-external.ko:
+abov_sar_mmi_overlay.ko: sensors_class.ko hardware_info.ko
+pwm-mtk-disp.ko:
+emi-dummy.ko:
+clk-mt6833-i2c.ko: clk-common.ko aee_aed.ko
+mtk-mmc-dbg.ko: blocktag.ko pinctrl-mtk-common-v2_debug.ko pinctrl-mtk-v2.ko mrdump.ko sec_debug.ko
+mtk-scpsys-bringup.ko:
+cmdq-platform-mt6833.ko: mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko aee_aed.ko
+mtk-dvfsrc-helper.ko: mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mtk-dvfsrc.ko mtk-scpsys.ko mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko clk-common.ko aee_aed.ko
+sec_mm.ko:
+sec_extra_info.ko: sec_ext.ko sec_debug.ko
+softdog.ko:
+mtk_dcm.ko:
+mt6315-regulator.ko:
+mtk-dvfsrc-regulator.ko: mtk-dvfsrc.ko mtk-scpsys.ko clk-common.ko aee_aed.ko
+clkbuf.ko: spmi-mtk-pmif.ko mrdump.ko sec_debug.ko aee_aed.ko
+mmqos_wrapper.ko: mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+industrialio-triggered-buffer.ko: kfifo_buf.ko
+panel-wt-txd-ili7807s-cphy-vdo-90hz.ko: tp_notifier.ko lcm_cust_common.ko mtk_panel_ext.ko
+mt6360-adc.ko: industrialio-triggered-buffer.ko kfifo_buf.ko
+spi_slave.ko:
+mtk-kpd.ko:
+clk-mt6833-vcodec.ko: clk-common.ko aee_aed.ko
+mt6359p_battery.ko: pmic_lbat_service.ko hardware_info.ko aee_aed.ko
+pinctrl-mtk-common-v2_debug.ko: pinctrl-mtk-v2.ko
+mtk_panel_ext.ko:
+extcon-mtk-usb.ko: usb_notifier.ko usb_notify_layer.ko tcpc_mt6360.ko mtk_charger_framework.ko adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko tcpc_class.ko pd_dbg_info.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko tp_notifier.ko sec_debug.ko aee_aed.ko
+pmic_lvsys_notify.ko:
+panel-virtual-dsi-vdo-default.ko: mtk_panel_ext.ko
+mmprofile.ko: aee_aed.ko
+kfifo_buf.ko:
+mtk-spmi-pmic.ko:
+clk-mt6833-bus.ko: clk-common.ko aee_aed.ko
+emi.ko: emi-mpu.ko aee_aed.ko
+clk-fmeter-mt6833.ko: clk-common.ko aee_aed.ko
+mtk-smi-dbg.ko: emi.ko emi-mpu.ko mtk-smi.ko aee_aed.ko
+pd_dbg_info.ko:
+clk-dbg-mt6833.ko: clk-common.ko aee_aed.ko
+devmpu.ko: aee_aed.ko
+panel-wt-txd-hx83112f-cphy-vdo-90hz.ko: tp_notifier.ko mtk_panel_ext.ko
+rpmb.ko:
+blk-sec-stats.ko: blk-sec-common.ko sec_ext.ko sec_debug.ko
+clk-chk-mt6833.ko: clk-common.ko aee_aed.ko
+mt6833_dcm.ko: mtk_dcm.ko
+leds-mtk-disp.ko: mediatek-drm.ko clkbuf.ko spmi-mtk-pmif.ko spi_slave.ko drm_display_helper.ko cmdq_helper_inf.ko drm_dma_helper.ko leds-mtk.ko mtk-mml.ko system_heap.ko mtk_sync.ko mme.ko mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko hardware_info.ko mtk_disp_notify.ko mtk_panel_ext.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+iommu_debug.ko: mrdump.ko sec_debug.ko aee_aed.ko
+mtk_charger_framework.ko: adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko sec_debug.ko aee_aed.ko
+tcpc_mt6360.ko: charger_class.ko tcpc_class.ko pd_dbg_info.ko
+mtk_wdt.ko:
+hxchipset.ko: hardware_info.ko sec_cmd.ko sec_ext.ko mtk_disp_notify.ko tp_notifier.ko sec_debug.ko
+adapter_class.ko:
+sensors_class.ko:
+mtk-scpsys-mt6833.ko: mtk-scpsys.ko clk-common.ko aee_aed.ko
+sec_reboot.ko: mrdump.ko sec_debug.ko
+pmic_lbat_service.ko:
+mtk_charger_algorithm_class.ko:
+mtk-mmdebug-vcp-stub.ko:
+twofish_common.ko:
+aee_aed.ko:
+teeperf.ko:
+blk-sec-common.ko: sec_ext.ko sec_debug.ko
+spi-mt65xx.ko: irq-dbg.ko
+panel-wt-djn-nt36672c-cphy-vdo-90hz.ko: mtk_panel_ext.ko
+mtk-mmc-mod.ko: rpmb-mtk.ko ufs-mediatek-mod.ko rpmb.ko ufs-mediatek-dbg.ko tzdev.ko mtk-mmc-dbg.ko cqhci.ko blocktag.ko irq-dbg.ko sec_ext.ko pinctrl-mtk-common-v2_debug.ko pinctrl-mtk-v2.ko mrdump.ko sec_debug.ko aee_aed.ko
+mtk-uart-apdma.ko:
+mtk-cqdma.ko:
+sec_cmd.ko: sec_ext.ko sec_debug.ko
+mt6359p-regulator.ko:
+tp_notifier.ko:
+clk-mt6833-audiosys.ko: clk-common.ko aee_aed.ko
+clk-mt6833-img.ko: clk-common.ko aee_aed.ko
+log_store.ko:
+timer-mediatek.ko:
+mediatek-drm.ko: clkbuf.ko spmi-mtk-pmif.ko spi_slave.ko drm_display_helper.ko cmdq_helper_inf.ko drm_dma_helper.ko leds-mtk.ko mtk-mml.ko system_heap.ko mtk_sync.ko mme.ko mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko hardware_info.ko mtk_disp_notify.ko mtk_panel_ext.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+charger_class.ko:
+mme.ko: mrdump.ko sec_debug.ko
+sec_ext.ko: sec_debug.ko
+wt_rp_value.ko:
+phy-mtk-ufs.ko:
+usb_f_ss_mon_gadget.ko: usb_notify_layer.ko
+usb_notifier.ko: usb_notify_layer.ko
+usb_f_conn_gadget.ko:
+panel-wt-tianma-nt36672c-cphy-vdo-90hz.ko: tp_notifier.ko lcm_cust_common.ko mtk_panel_ext.ko
+clk-mt6833-cam.ko: clk-common.ko aee_aed.ko
+mtk-mmc-wp.ko:
+regulator-vibrator.ko:
+mtk-icc-core.ko:
+mt6360-regulator.ko:
+ssg.ko: blk-sec-stats.ko blk-sec-common.ko sec_ext.ko sec_debug.ko
+nvmem_mtk-devinfo.ko:
+leds-mtk-pwm.ko: mediatek-drm.ko clkbuf.ko spmi-mtk-pmif.ko spi_slave.ko drm_display_helper.ko cmdq_helper_inf.ko drm_dma_helper.ko leds-mtk.ko mtk-mml.ko system_heap.ko mtk_sync.ko mme.ko mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko hardware_info.ko mtk_disp_notify.ko mtk_panel_ext.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+tcpc_class.ko: pd_dbg_info.ko
+wt_serial_num.ko:
+mtk-dvfsrc.ko: mtk-scpsys.ko clk-common.ko aee_aed.ko
+clk-common.ko: aee_aed.ko
+ufs-mediatek-mod.ko: rpmb.ko ufs-mediatek-dbg.ko blocktag.ko irq-dbg.ko sec_ext.ko mrdump.ko sec_debug.ko aee_aed.ko
+mt6360-core.ko:
+mtk-scpsys.ko: clk-common.ko aee_aed.ko
+ufs-mediatek-dbg.ko: irq-dbg.ko mrdump.ko sec_debug.ko aee_aed.ko
+iommu_secure.ko:
+usb_meta.ko: bootprof.ko
+device-apc-mt6833.ko: device-apc-common.ko aee_aed.ko
+emi-mpu.ko: aee_aed.ko
+zsmalloc.ko:
+sec-rng.ko:
+mtk_pd_adapter.ko: adapter_class.ko tcpc_class.ko pd_dbg_info.ko
+mtk_printk_ctrl.ko:
+usb_f_dm.ko:
+nt36528_tp.ko: hardware_info.ko sec_cmd.ko sec_ext.ko mtk_disp_notify.ko tp_notifier.ko sec_debug.ko
+system_heap.ko:
+aee_rs.ko: mediatek-drm.ko clkbuf.ko spmi-mtk-pmif.ko spi_slave.ko drm_display_helper.ko cmdq_helper_inf.ko drm_dma_helper.ko leds-mtk.ko mtk-mml.ko system_heap.ko mtk_sync.ko mme.ko mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko hardware_info.ko mtk_disp_notify.ko mtk_panel_ext.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+mt6360_pmu_chg.ko: charger_class.ko tcpc_class.ko pd_dbg_info.ko
+musb_hdrc.ko: phy-generic.ko aee_aed.ko
+sec_reset.ko: mtk-pmic-keys.ko mrdump.ko sec_debug.ko
+irq-dbg.ko:
+mtk-dvfsrc-devfreq.ko: mtk-dvfsrc.ko mtk-scpsys.ko clk-common.ko aee_aed.ko
+8250_mtk.ko: mtk-uart-apdma.ko
+drm_dma_helper.ko:
+lcm_cust_common.ko:
+panel-wt-jdi-hx83112f-cphy-vdo-90hz.ko: tp_notifier.ko mtk_panel_ext.ko
+sx9375_sar.ko: sensors_class.ko hardware_info.ko
+hardware_info.ko:
+twofish_generic.ko: twofish_common.ko
+mtk_disp_notify.ko:
+mtk_iommu_util.ko:
+rt_pd_manager.ko: tcpc_class.ko pd_dbg_info.ko
+rtc-mt6397.ko:
+phy-generic.ko:
+mtk-cmdq-drv-ext.ko: device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko aee_aed.ko
+cqhci.ko: blocktag.ko mrdump.ko sec_debug.ko
+mmqos-mt6833.ko: mmqos-common.ko mtk-icc-core.ko mtk_dramc.ko mtk-mmdvfs-debug.ko mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko clk-common.ko aee_aed.ko
+tcpci_late_sync.ko: tcpc_class.ko pd_dbg_info.ko
+mtk-mmdvfs.ko: mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko aee_aed.ko
+mtk-mml.ko: system_heap.ko mtk_sync.ko mtk-icc-core.ko mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko aee_aed.ko
+arm_dsu_pmu.ko:
+mtk_sync.ko:
+mt6397.ko:
+mtk_pd_charging.ko: mtk_charger_framework.ko adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko sec_debug.ko aee_aed.ko
+bootprof.ko:
+wt_em_status.ko:
+mtk_dramc.ko:
+mtk-emi.ko: mtk-dvfsrc.ko mtk-scpsys.ko clk-common.ko aee_aed.ko
+mtk-mmdvfs-debug.ko: mtk-mmdebug-vcp-stub.ko mtk-mmdvfs.ko mtk-mmdvfs-ftrace.ko mmprofile.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko clk-common.ko aee_aed.ko
+mrdump.ko: sec_debug.ko
+iommu_test.ko:
+sec_debug.ko:
+ILI7807S_tp.ko: hardware_info.ko sec_cmd.ko sec_ext.ko mtk_disp_notify.ko tp_notifier.ko sec_debug.ko
+blocktag.ko: mrdump.ko sec_debug.ko
+clk-mt6833-mfgcfg.ko: clk-common.ko aee_aed.ko
+mt635x-auxadc.ko:
+load_track.ko:
+zram.ko: sec_mm.ko zsmalloc.ko
+mtk_battery_manager.ko: mtk_charger_framework.ko adapter_class.ko mtk_charger_algorithm_class.ko mt6359p_battery.ko pmic_lbat_service.ko charger_class.ko tcpc_class.ko pd_dbg_info.ko hardware_info.ko sec_ext.ko mtk_disp_notify.ko sec_debug.ko aee_aed.ko
+pd-chk-mt6833.ko: clk-chk-mt6833.ko clk-common.ko aee_aed.ko
+cmdq_helper_inf.ko: mtk-cmdq-drv-ext.ko device-apc-common.ko mmprofile.ko irq-dbg.ko iommu_debug.ko mtk-smi-dbg.ko emi.ko emi-mpu.ko mtk-smi.ko mrdump.ko sec_debug.ko aee_aed.ko
+sec_bootstat.ko: sec_ext.ko sec_debug.ko
+drm_display_helper.ko:
+uload_ind.ko: load_track.ko
+mtk-mmdvfs-ftrace.ko:
