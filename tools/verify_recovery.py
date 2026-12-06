@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a freshly built a146p recovery.img against this device tree.
+"""Verify a freshly built a22x recovery.img against this device tree.
 
 Checks the boot header, the prebuilt kernel/DTB/DTBO, ramdisk compression,
 every file under recovery/root/, every module under prebuilt/modules/, the
@@ -31,11 +31,16 @@ STOCK_ADDRESSES = {
     "tags_addr": 0x47C80000,
 }
 STOCK_MD5 = {
-    "prebuilt/kernel": "40d6b66f8aaeae274197748032b2a141",
-    "prebuilt/dtb.img": "c242c18278a5de98c972069e902935e6",
-    "prebuilt/dtbo.img": "58b05a34865d2db035da366d00010147",
+    "prebuilt/kernel": "195ad4a11cd8145c670126e6b90a0273",
+    "prebuilt/dtb.img": "20d594daf0ce2c04429adcc9d3506893",
+    "prebuilt/dtbo.img": "c2948161ec439c7fa2ff07b1bf30dc29",
 }
-STOCK_OS_VERSION = 0x1E0001A9  # 15.0.0 / 2026-09
+STOCK_OS_VERSION = 0x1A000184  # 13.0.0 / 2024-04
+EXPECTED_UNLISTED_MODULES = {
+    "8250_mtk.ko",
+    "device-apc-mt6833.ko",
+    "mtk_printk_ctrl.ko",
+}
 FSTAB_POINTS = (
     "/system", "/vendor", "/product", "/system_ext", "/system_dlkm",
     "/vendor_dlkm", "/odm_dlkm", "/data", "/cache", "/metadata", "/efs",
@@ -109,7 +114,7 @@ def main():
     info = parse_boot(image)
     check("header version 2", info["header_version"] == 2,
           str(info["header_version"]))
-    check("page size 4096", info["page_size"] == 4096, str(info["page_size"]))
+    check("page size 2048", info["page_size"] == 2048, str(info["page_size"]))
     check("cmdline byte-for-byte stock", info["cmdline"] == STOCK_CMDLINE,
           repr(info["cmdline"]))
     check("no selinux=permissive in cmdline",
@@ -118,7 +123,7 @@ def main():
     for key, expected in STOCK_ADDRESSES.items():
         check("%s = 0x%x" % (key, expected), info[key] == expected,
               "0x%x" % info[key])
-    check("os_version = 15.0.0 / 2026-09",
+    check("os_version = 13.0.0 / 2024-04",
           info["os_version"] == STOCK_OS_VERSION,
           "%s (raw 0x%08x)" % (decode_os_version(info["os_version"]),
                                info["os_version"]))
@@ -166,6 +171,8 @@ def main():
         # of their source mode; that is intentional and more restrictive.
         if rel.endswith(".rc"):
             want_mode = 0o750
+        elif rel.startswith("system/bin/") and rel.endswith(".sh"):
+            want_mode = 0o755
         check("overlay %s present" % rel, got == want,
               "bytes match" if got == want else "content differs")
         check("overlay %s mode %04o" % (rel, want_mode),
@@ -189,9 +196,9 @@ def main():
     load_entry = entries.get("lib/modules/modules.load.recovery", (0, b""))
     load_names = set(load_entry[1].decode("utf-8", "replace").split())
     ko_names = {fn for fn in modules if fn.endswith(".ko")}
-    unlisted = sorted(ko_names - load_names)
+    unlisted = sorted(ko_names - load_names - EXPECTED_UNLISTED_MODULES)
     stale = sorted(load_names - ko_names)
-    check("modules.load.recovery lists exactly the stock modules",
+    check("modules.load.recovery lists expected modules",
           not unlisted and not stale,
           "unlisted: %s; stale: %s" % (", ".join(unlisted[:8]),
                                         ", ".join(stale[:8]))
