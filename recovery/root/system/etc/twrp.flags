@@ -1,0 +1,37 @@
+#
+# Extra fstab-format entries merged by TWRP on top of recovery.fstab.
+# Keep only entries whose mount point does NOT already exist in recovery.fstab.
+#
+# USB-OTG (MediaTek MT6833 / a22x)
+# ---------------------------------------------------------------------------
+# prebuilt/modules/musb_hdrc.ko registers the glue device from the DTB node
+# /usb0@0x11200000 and then calls device_rename(..., "mt_usb") inside
+# musb_probe(). The MUSB host controller is a child of that device, so the
+# whole USB tree lives under:
+#
+#   /sys/devices/platform/mt_usb/
+#       musb-hdrc                          <- MUSB HCD platform device
+#           usbN/N-N/.../hostN/.../block/sdX   <- attached USB disk
+#
+# The old /devices/platform/musb-hdrc prefix never matched: the platform
+# device is "mt_usb", not "musb-hdrc". TWRP therefore never received the
+# block uevent and never added a USB-OTG partition. Matching the parent
+# /devices/platform/mt_usb covers both the glue device and the musb-hdrc
+# child.
+#
+# TWRP turns each matching USB disk into:
+#   * partitioned disk  -> /usb_otg-1, /usb_otg-2, ... (one per partition)
+#   * superfloppy       -> the disk itself
+# The filesystem is "auto" so blkid picks vfat/exFAT/NTFS/f2fs/ext4.
+#
+# A226B is UFS: sda/sdb are the internal boot LUNs and sdc is the internal
+# main LUN, so USB disks normally start at sdd. Never hardcode /dev/block/sda1
+# here; that is the a14m (eMMC) layout.
+#
+# This is an fstab v2 line (it starts with /devices/). TWRP's v2 parser reads
+# field 4 as comma-separated mount options and field 5 as the TWRP flags,
+# which for a v2 line are comma-separated too. The previous line put
+# semicolon-separated TWRP flags in field 4, so they were parsed as mount
+# options and display/storage/backup were silently ignored.
+#
+/devices/platform/mt_usb /usb_otg auto defaults display="USB-OTG",storage,wipeingui,removable,backup=1
