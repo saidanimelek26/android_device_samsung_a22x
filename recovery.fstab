@@ -62,8 +62,6 @@
 /nvdata         ext4    /dev/block/by-name/nvdata        flags=display=nvdata;backup=1;fsflags=ro
 /carrier        ext4    /dev/block/by-name/carrier       flags=display=carrier;backup=1;fsflags=ro
 /preload        ext4    /dev/block/by-name/hidden        flags=display=preload;backup=1;fsflags=ro
-/keydata        ext4    /dev/block/by-name/keydata       flags=display=keydata;backup=1;fsflags=ro
-/keyrefuge      f2fs    /dev/block/by-name/keyrefuge     flags=display=keyrefuge;backup=1;fsflags=ro
 
 # FOTA / modem helpers
 /modem          emmc    /dev/block/by-name/apnhlos       flags=display=modem;backup=1
